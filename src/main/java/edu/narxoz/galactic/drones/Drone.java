@@ -23,6 +23,7 @@ public abstract class Drone {
         return maxPayloadKg;
     }
 
+    // ИЗМЕНЕНИЕ: делаем метод public вместо protected
     public void setStatus(DroneStatus status) {
         this.status = status;
     }

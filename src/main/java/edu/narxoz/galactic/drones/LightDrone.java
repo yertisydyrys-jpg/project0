@@ -10,6 +10,6 @@ public class LightDrone extends Drone {
 
     @Override
     public double speedKmPerMin() {
-        return 10.0; // как в рекомендации
+        return 10.0;
     }
 }

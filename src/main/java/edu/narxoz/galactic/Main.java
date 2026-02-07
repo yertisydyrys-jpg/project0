@@ -5,8 +5,7 @@ import edu.narxoz.galactic.bodies.SpaceStation;
 import edu.narxoz.galactic.cargo.Cargo;
 import edu.narxoz.galactic.dispatcher.Dispatcher;
 import edu.narxoz.galactic.dispatcher.Result;
-import edu.narxoz.galactic.drones.HeavyDrone;
-import edu.narxoz.galactic.drones.LightDrone;
+import edu.narxoz.galactic.drones.*;
 import edu.narxoz.galactic.task.DeliveryTask;
 
 public class Main {
@@ -17,23 +16,36 @@ public class Main {
 
         // 2. Создаем грузы
         Cargo heavyCargo = new Cargo(150, "Heavy machinery parts");
+        Cargo lightCargo = new Cargo(8, "Medical supplies");
 
-        // 3. Создаем дроны
-        LightDrone lightDrone = new LightDrone("LD-001", 10);
-        HeavyDrone heavyDrone = new HeavyDrone("HD-001", 200);
+        // 3. Создаем фабрики дронов
+        DroneFactory lightDroneFactory = new LightDroneFactory();
+        DroneFactory heavyDroneFactory = new HeavyDroneFactory();
 
-        // 4. Создаем задачу
+        // 4. Создаем дроны через фабрики
+        Drone lightDrone = lightDroneFactory.createDrone("LD-001", 10);
+        Drone heavyDrone = heavyDroneFactory.createDrone("HD-001", 200);
+
+        // 5. Создаем задачу
         DeliveryTask heavyTask = new DeliveryTask(earth, iss, heavyCargo);
+        DeliveryTask lightTask = new DeliveryTask(earth, iss, lightCargo);
 
-        // 5. Создаем диспетчера
+        // 6. Создаем диспетчера
         Dispatcher dispatcher = new Dispatcher();
 
         // ========== ДЕМОНСТРАЦИЯ ==========
 
-        System.out.println("=== Galactic Delivery Drones Demo ===\n");
+        System.out.println("=== Galactic Delivery Drones Demo (with Factory Pattern) ===\n");
+
+        // Демонстрация работы фабрик
+        System.out.println("0. Создание дронов через фабрики:");
+        System.out.println("   LightDrone создан: " + lightDrone.getId() +
+                " (скорость: " + lightDrone.speedKmPerMin() + " km/min)");
+        System.out.println("   HeavyDrone создан: " + heavyDrone.getId() +
+                " (скорость: " + heavyDrone.speedKmPerMin() + " km/min)");
 
         // 1. Неудачное назначение (тяжелый груз для легкого дрона)
-        System.out.println("1. Попытка назначить тяжелый груз на LightDrone:");
+        System.out.println("\n1. Попытка назначить тяжелый груз на LightDrone:");
         Result result1 = dispatcher.assignTask(heavyTask, lightDrone);
         System.out.println("   Результат: " + (result1.ok() ? "УСПЕХ" : "НЕУДАЧА"));
         System.out.println("   Причина: " + result1.reason());
@@ -64,7 +76,17 @@ public class Main {
         // 5. Финальные статусы
         System.out.println("\n5. Финальные статусы:");
         System.out.println("   Статус HeavyDrone: " + heavyDrone.getStatus());
+        System.out.println("   Статус LightDrone: " + lightDrone.getStatus());
         System.out.println("   Состояние задачи: " + heavyTask.getState());
+
+        // Дополнительно: демонстрация создания дронов через фабрику с разными параметрами
+        System.out.println("\n6. Дополнительные дроны через фабрику:");
+        Drone extraLightDrone = lightDroneFactory.createDrone("LD-002", 15);
+        Drone extraHeavyDrone = heavyDroneFactory.createDrone("HD-002", 300);
+        System.out.println("   Extra LightDrone: " + extraLightDrone.getId() +
+                ", макс. груз: " + extraLightDrone.getMaxPayloadKg() + "kg");
+        System.out.println("   Extra HeavyDrone: " + extraHeavyDrone.getId() +
+                ", макс. груз: " + extraHeavyDrone.getMaxPayloadKg() + "kg");
 
         System.out.println("\n=== Демонстрация завершена ===");
     }
