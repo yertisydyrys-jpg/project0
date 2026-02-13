@@ -1,0 +1,67 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam class {
+    BackgroundColor White
+    BorderColor Black
+}
+
+' ===== Factory Method (персонажи) =====
+interface Character {
+    +getName(): String
+    +getHealth(): int
+    +getAttackPower(): int
+    +attack(): void
+    +getStats(): String
+    +equipWeapon(Weapon): void
+    +equipArmor(Armor): void
+    +getWeapon(): Weapon
+    +getArmor(): Armor
+}
+
+class Warrior implements Character
+class Mage implements Character
+class Archer implements Character
+
+interface CharacterFactory {
+    +createCharacter(String): Character
+}
+
+class WarriorFactory implements CharacterFactory
+class MageFactory implements CharacterFactory
+class ArcherFactory implements CharacterFactory
+
+' ===== Abstract Factory (экипировка) =====
+interface Weapon {
+    +getWeaponName(): String
+    +getDamage(): int
+    +useWeapon(): void
+}
+
+interface Armor {
+    +getArmorName(): String
+    +getDefense(): int
+    +protect(): void
+}
+
+class MedievalSword implements Weapon
+class MagicStaff implements Weapon
+class RangerBow implements Weapon
+
+class MedievalArmor implements Armor
+class MagicRobe implements Armor
+class RangerLeather implements Armor
+
+interface EquipmentFactory {
+    +createWeapon(): Weapon
+    +createArmor(): Armor
+}
+
+class MedievalFactory implements EquipmentFactory
+class MagicFactory implements EquipmentFactory
+class RangerFactory implements EquipmentFactory
+
+' ===== Связи =====
+Character o-- Weapon : экипирован
+Character o-- Armor : экипирован
+
+@enduml
